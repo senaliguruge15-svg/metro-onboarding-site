@@ -22,7 +22,7 @@ function exportCsv(rows){
   const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.href=url;a.download='Metro_HR_Onboarding_Tracker.csv';a.click();URL.revokeObjectURL(url);
 }
-function App(){
+export default function App(){
   const [rows,setRows]=useState(()=>{try{return JSON.parse(localStorage.getItem('metro-onboarding-v2')||'[]').map(enrich)}catch{return []}});
   const [masterMap,setMasterMap]=useState(()=>{try{return JSON.parse(localStorage.getItem('metro-master-map-v2')||'{}')}catch{return {}}});
   const [orgStructure,setOrgStructure]=useState(()=>{try{return JSON.parse(localStorage.getItem('metro-org-structure-v2')||'[]')}catch{return []}});
