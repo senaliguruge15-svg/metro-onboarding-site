@@ -6,17 +6,17 @@ A React + Vite prototype for the Metropolitan HR onboarding tracker.
 
 - HR dashboard with employee, pending, completed and checklist progress summaries.
 - Employee tracker with search, status filtering and CSV export.
-- CSV import for an onboarding tracker export.
+- Excel workbook import for the existing onboarding tracker (2025, 2026, 2027 and subsidiary tabs), plus CSV import.
 - Add employee form with dependent Company, SBU and Department dropdowns.
 - Ten onboarding checklist fields based on the existing HR tracker.
 - Automatic onboarding status and pending-step calculations.
-- Browser-local storage for preview/testing.
+- Employee-number matching against the uploaded Employee Master List; employees not found in the master list and names marked `(R)` are excluded when a master list has been loaded.\n- Company, SBU and Department are populated from the master list.\n- Browser-local storage for preview/testing.
 
 ## Organisation dropdown source
 
 The Company, SBU and Department dropdowns were prepared from the Employee Master List dated 16 December 2026. The file contains six company names and 73 distinct Company–SBU–Department combinations. Only this organisational structure is included here; employee names, NIC numbers, contact details and other personal records are not included.
 
-## Run locally
+## Load the HR tracker in the preview\n\n1. Open the website.\n2. In Employee Tracker, choose **Import Master List** and select the current Employee Master List Excel workbook. This file is read in your browser; it is not uploaded to GitHub.\n3. Choose **Import Tracker (Excel/CSV)** and select the current onboarding tracker workbook.\n4. The preview matches employee numbers to the master list, excludes names marked `(R)`, and fills Company, SBU and Department from the master data.\n\nThe app keeps imported records in the current browser only. Re-import the latest workbooks when the source files change.\n\n## Run locally
 
 1. Install Node.js (only if developing locally).
 2. Run `npm install`.
