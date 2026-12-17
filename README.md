@@ -1,34 +1,41 @@
-# Metropolitan HR Onboarding Portal
+# Metro HR Onboarding
 
-A React + Vite prototype for the Metropolitan HR onboarding tracker.
+Onboarding tracker for new recruits, built on the earlier prototype and the recruitment tracker spreadsheet.
 
-## Features in this first version
+## Try it now (no installation)
+Open `Open-Tracker.html` in Chrome or Edge, go to **Import / Export**, and choose the tracker spreadsheet.
+Records are saved in that browser on that computer only. They are not shared, password protected or backed up,
+so use a company computer and export a CSV regularly.
 
-- HR dashboard with employee, pending, completed and checklist progress summaries.
-- Employee tracker with search, status filtering and CSV export.
-- Excel workbook import for the existing onboarding tracker (2025, 2026, 2027 and subsidiary tabs), plus CSV import.
-- Add employee form with dependent Company, SBU and Department dropdowns.
-- Ten onboarding checklist fields based on the existing HR tracker.
-- Automatic onboarding status and pending-step calculations.
-- Employee-number matching against the uploaded Employee Master List; employees not found in the master list and names marked `(R)` are excluded when a master list has been loaded.\n- Company, SBU and Department are populated from the master list.\n- Browser-local storage for preview/testing.
+## What it does
+- Dashboard: tracked, pending, completed, joining soon, pending by step, longest outstanding
+- Employee tracker: search, filter by year, company, status and pending step, update the 10 steps
+- Master list check: new joiners missing from the tracker, differing details, people not on the list
+- Sort by any column and filter by department in the employee list
+- Add or edit an employee, including company, SBU and department; the master list can fill them in later
+- Excel import (all visible recruitment sheets) and CSV export
+- Resigned: upload a resign list; those people are hidden and left out of counts, and can be restored
+- Customise: theme colour, menu style, table spacing and columns, dashboard sections, title, days limit (saved per browser)
 
-## Organisation dropdown source
+Status follows the spreadsheet: only unfinished steps count, N/A is ignored.
 
-The Company, SBU and Department dropdowns were prepared from the Employee Master List dated 16 December 2026. The file contains six company names and 73 distinct Company–SBU–Department combinations. Only this organisational structure is included here; employee names, NIC numbers, contact details and other personal records are not included.
+## Shared use by the HR team (Supabase)
+Get IT/security approval before putting real employee data online.
+1. Create a new Supabase project.
+2. In the SQL editor run `supabase/001_schema.sql`, then `supabase/002_onboarding_records.sql` and `supabase/003_resigned.sql`.
+3. Authentication settings: turn **off** public sign-ups. Create each HR user by hand.
+4. Give each user a role (SQL at the end of file 002): `hr_admin`, `hr_officer` or `management` (view only).
+5. Copy `.env.example` to `.env.local` and fill in the project URL and anon key. Never use the service-role key.
+6. `npm install`, then `npm run dev` to try it, or `npm run build` and host the `dist` folder over HTTPS.
+7. Sign in as each role and check what it can do, then import the tracker.
 
-## Load the HR tracker in the preview\n\n1. Open the website.\n2. In Employee Tracker, choose **Import Master List** and select the current Employee Master List Excel workbook. This file is read in your browser; it is not uploaded to GitHub.\n3. Choose **Import Tracker (Excel/CSV)** and select the current onboarding tracker workbook.\n4. The preview matches employee numbers to the master list, excludes names marked `(R)`, and fills Company, SBU and Department from the master data.\n\nThe app keeps imported records in the current browser only. Re-import the latest workbooks when the source files change.\n\n## Run locally
+## Privacy
+The master list is read in the browser and not stored. NIC, birth date, address, phone and religion are never
+read into the app. Never commit spreadsheets or `.env.local` to GitHub.
 
-1. Install Node.js (only if developing locally).
-2. Run `npm install`.
-3. Run `npm run dev`.
-4. Open the local URL shown by Vite.
+## Developing
+`npm test` runs the logic tests. `npm run build:standalone` rebuilds the single-file version
+(copy `dist-standalone/index.html` to `Open-Tracker.html`).
 
-## Important limitations
-
-This is a **prototype**, not a production HR system. Records are saved in the current browser only. They are not synchronised between HR users or devices. The public GitHub repository must not contain real employee master sheets, onboarding trackers, personal information, passwords, API keys or database credentials.
-
-Before using real employee information, Metropolitan IT/security must approve the hosting and storage design. Production requires organisation-approved authentication, a secure database, role-based access, row-level security, audit logging, backups and testing. GitHub Pages is suitable for a static demonstration only; it is not a secure employee database.
-
-## Deploying
-
-The included GitHub Actions workflow builds the Vite site and publishes the static prototype to GitHub Pages after Pages is configured to use **GitHub Actions** in repository Settings.
+## Not included yet
+Department-coordinator access, document uploads, email reminders, and a screen for managing users.

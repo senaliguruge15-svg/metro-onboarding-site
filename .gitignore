@@ -1,9 +1,7 @@
-node_modules/
-dist/
+node_modules
+dist
+dist-standalone
 .env
-.env.*
-!.env.example
-.DS_Store
+.env.local
 *.xlsx
-*.xls
 *.csv
