@@ -7,7 +7,7 @@ const TASKS = ['Offer Letter','Appointment Letter','Reference Check','HRIS Profi
 const BASE_FIELDS = ['Emp. Number','EPF Number','Name','Designation','Date Joined','Company','SBU','Department'];
 const emptyForm = () => Object.fromEntries([...BASE_FIELDS,...TASKS].map(k => [k, TASKS.includes(k) ? false : '']));
 const unique = values => [...new Set(values)].sort((a,b) => a.localeCompare(b));
-const normId = value => String(value ?? '').trim().replace(/\\.0$/,'').replace(/^0+(?=\\d)/,'');
+const normId = value => String(value ?? '').trim().replace(/\.0$/,'').replace(/^0+(?=\d)/,'');
 const companies = unique(ORG.map(x => x.company));
 const readFlag = v => v === true || ['true','yes','complete','completed','1'].includes(String(v).toLowerCase());
 const enrich = r => {
